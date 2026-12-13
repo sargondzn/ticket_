@@ -39,3 +39,11 @@ export const ilustracaoIngresso = () =>
       <path d="M38 39v18l14-9Z" style="fill: var(--text)"/>
     </g>
   </svg>`;
+
+// Câmera de cinema própria (diálogo de confirmação): corpo, lente e dois rolos.
+export const camera = (t) =>
+  svg('<circle cx="6.5" cy="5" r="2.5"/><circle cx="12.5" cy="5" r="2.5"/><rect x="2" y="9" width="14" height="10" rx="2"/><path d="m16 12.5 5-3v9l-5-3"/>', t);
+
+// Arco de carregamento (~270°), gira via CSS.
+export const arco = () =>
+  `<svg class="arco" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="94.2 31.4"/></svg>`;

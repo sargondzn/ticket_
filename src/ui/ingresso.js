@@ -1,5 +1,5 @@
 // Tela do ingresso (#/ingresso), de cima para baixo (01-spec-funcional.md §2.1).
-import { getImagemURL } from '../store.js';
+import { getImagemURL, getEstado, setEstado } from '../store.js';
 import { esc, dataCurta, dataHora, moeda, celular, assentos, totalIngressos } from '../lib/formato.js';
 import * as ic from './icones.js';
 import { montarValidacao } from './validacao.js';
@@ -91,7 +91,10 @@ export function renderIngresso(raiz, ticket) {
     .then((url) => url && raiz.querySelector('.hero').style.setProperty('--fundo', `url("${url}")`))
     .catch(() => {});
 
-  const validacao = montarValidacao(raiz.querySelector('.junta'));
+  const validacao = montarValidacao(raiz.querySelector('.junta'), {
+    validadoEm: getEstado().validadoEm,
+    aoConfirmar: (tDeslize) => setEstado({ validadoEm: tDeslize.toISOString() }),
+  });
   const fecharInstrucoes = mostrarInstrucoes(); // abre por cima, a menos que "Não mostrar novamente" esteja gravado
 
   // Detalhes do Pedido: abre e fecha

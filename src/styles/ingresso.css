@@ -180,12 +180,19 @@
   margin: 14px 8px 16px -10px; /* divisor a ~86 do topo do bloco */
 }
 
-/* 4. Junta (estado INTEIRO) */
+/* 4. Junta e validação (03-spec-design.md §4 item 4 e §7). Estado em .junta[data-estado]. */
 .junta {
   position: relative;
   height: 0;
   z-index: 2;
+  transition: height 400ms ease-out; /* ROMPENDO: o canhoto desce ~63 */
 }
+.junta[data-estado='rompendo'],
+.junta[data-estado='validado'] {
+  height: 63px;
+}
+
+/* Onda de brilho (INTEIRO até CARREGANDO_2) */
 .junta__pontos {
   position: absolute;
   left: -14px;
@@ -195,6 +202,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  transition: opacity 150ms;
 }
 .junta__pontos i {
   width: 13px;
@@ -214,6 +222,102 @@
   50% { background: var(--bg); }
   100% { background: var(--text); }
 }
+
+/* Serrilhado (ROMPENDO e VALIDADO): furos na cor do fundo nas duas bordas */
+.junta__serra {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 9.5px; /* furo 14 a cada ~23,5 */
+  opacity: 0;
+  transition: opacity 150ms;
+}
+.junta__serra--cima {
+  top: 0;
+  transform: translateY(-50%);
+}
+.junta__serra--baixo {
+  bottom: 0;
+  transform: translateY(50%);
+}
+.junta__serra i,
+.junta__serra::before,
+.junta__serra::after {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+.junta__serra::before,
+.junta__serra::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  margin-top: -12px;
+}
+.junta__serra::before {
+  left: -12px;
+}
+.junta__serra::after {
+  right: -12px;
+}
+
+/* Linha "Validado às HH:MM" */
+.junta__validado {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  color: var(--ok);
+  opacity: 0;
+  transition: opacity 200ms 200ms; /* entra junto com o fim do ROMPENDO */
+}
+.junta__validado::before,
+.junta__validado::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--ok) 0 31px, transparent 31px 41px); /* traço ~31, espaço ~10 */
+}
+.junta__validado::after {
+  transform: scaleX(-1); /* tracejado simétrico a partir do centro */
+}
+.junta__validado svg {
+  flex: none;
+}
+
+.junta[data-estado='rompendo'] .junta__pontos,
+.junta[data-estado='validado'] .junta__pontos {
+  opacity: 0;
+}
+.junta[data-estado='rompendo'] .junta__serra,
+.junta[data-estado='validado'] .junta__serra,
+.junta[data-estado='rompendo'] .junta__validado,
+.junta[data-estado='validado'] .junta__validado {
+  opacity: 1;
+}
+
+/* Faixa de toque do deslize: toda a largura, na altura do botão */
+.junta__faixa {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -52px;
+  height: 104px;
+  touch-action: pan-y; /* rolagem vertical continua; o horizontal é do deslize */
+}
+.junta[data-estado='rompendo'] .junta__faixa,
+.junta[data-estado='validado'] .junta__faixa {
+  display: none;
+}
+
+/* Botão com a mão / arco de carregamento */
 .junta__botao {
   position: absolute;
   left: 50%;
@@ -226,6 +330,33 @@
   place-items: center;
   background: rgb(255 255 255 / 0.82);
   color: var(--grad-b);
+  pointer-events: none; /* o toque vai para a faixa */
+  transition: opacity 200ms, transform 200ms;
+}
+.junta__botao > * {
+  grid-area: 1 / 1;
+}
+.junta__mao {
+  display: grid;
+  transition: opacity 150ms;
+}
+.arco {
+  opacity: 0;
+  animation: girar 0.8s linear infinite;
+}
+@keyframes girar {
+  to { transform: rotate(1turn); }
+}
+.junta[data-estado='carregando'] .junta__mao {
+  opacity: 0;
+}
+.junta[data-estado='carregando'] .arco {
+  opacity: 1;
+}
+.junta[data-estado='rompendo'] .junta__botao,
+.junta[data-estado='validado'] .junta__botao {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.8);
 }
 
 /* 5. Canhoto */
@@ -382,8 +513,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .junta__pontos i {
+  .junta__pontos i,
+  .arco {
     animation: none;
+  }
+  .junta {
+    transition: none;
   }
 }
 
@@ -507,4 +642,23 @@
 }
 .botao-texto:focus:not(:focus-visible) {
   outline: none;
+}
+
+/* Diálogo de confirmação (03-spec-design.md §6) */
+.confirmar__titulo {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+.confirmar__texto {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-2);
+}
+.confirmar__botoes {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 24px;
 }
