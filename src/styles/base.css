@@ -33,12 +33,3 @@ button {
   border: 0;
   cursor: pointer;
 }
-
-/* Provisório: tela de edição entra no passo 7. */
-.placeholder {
-  display: grid;
-  place-items: center;
-  min-height: 100dvh;
-  font-size: 22px;
-  font-weight: 800;
-}

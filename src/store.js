@@ -104,3 +104,20 @@ export async function getImagemURL(id) {
   const blob = await transacao('readonly', (s) => s.get(id));
   return blob ? URL.createObjectURL(blob) : null;
 }
+
+export async function removeImagem(id) {
+  if (id) await transacao('readwrite', (s) => s.delete(id));
+}
+
+// "Limpar todos os dados": apaga ingresso, estado e imagens (01-spec-funcional.md §3).
+export async function limparTudo() {
+  localStorage.removeItem(K_TICKET);
+  localStorage.removeItem(K_ESTADO);
+  if (typeof indexedDB === 'undefined') return;
+  if (conexao) (await conexao).close();
+  conexao = undefined;
+  await new Promise((ok) => {
+    const req = indexedDB.deleteDatabase('demo-db');
+    req.onsuccess = req.onerror = req.onblocked = () => ok();
+  });
+}

@@ -1,6 +1,7 @@
 // Entrada do app: registra o service worker e faz o roteamento por hash.
 import { load } from './store.js';
 import { renderIngresso } from './ui/ingresso.js';
+import { renderEditar } from './ui/editar.js';
 
 const app = document.getElementById('app');
 
@@ -8,18 +9,8 @@ let telaAtual = null;
 
 const rotas = {
   '#/ingresso': () => renderIngresso(app, load()), // load() cria o exemplo na 1ª abertura (§1.3)
-  '#/editar': () => tela('Cine Demo · Editar'),
+  '#/editar': () => renderEditar(app),
 };
-
-// Provisório até o passo 7.
-function tela(titulo) {
-  app.innerHTML = '';
-  app.className = '';
-  const h = document.createElement('h1');
-  h.className = 'placeholder';
-  h.textContent = titulo;
-  app.append(h);
-}
 
 function rotear() {
   const render = rotas[location.hash];

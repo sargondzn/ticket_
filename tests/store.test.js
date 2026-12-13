@@ -7,10 +7,11 @@ const mem = new Map();
 globalThis.localStorage = {
   getItem: (k) => (mem.has(k) ? mem.get(k) : null),
   setItem: (k, v) => mem.set(k, String(v)),
+  removeItem: (k) => mem.delete(k),
   clear: () => mem.clear(),
 };
 
-const { load, save, getEstado, setEstado, exemplo } = await import('../src/store.js');
+const { load, save, getEstado, setEstado, exemplo, limparTudo } = await import('../src/store.js');
 const { RE_CODIGO_BUSCA, RE_NUMERO_PEDIDO } = await import('../src/lib/codigos.js');
 
 beforeEach(() => localStorage.clear());
@@ -55,5 +56,15 @@ test('estado começa no padrão e aceita atualização parcial', () => {
   setEstado({ validadoEm: '2026-12-13T19:17:00.000Z' });
   assert.deepEqual(getEstado(), { validadoEm: '2026-12-13T19:17:00.000Z', ocultarInstrucoes: true });
   localStorage.setItem('demo.estado.v1', '{quebrado');
+  assert.deepEqual(getEstado(), { validadoEm: null, ocultarInstrucoes: false });
+});
+
+test('limparTudo apaga ingresso e estado; o próximo load recria o exemplo', async () => {
+  const t = load();
+  t.filme.titulo = 'Editado';
+  save(t);
+  setEstado({ validadoEm: '2026-12-13T19:17:00.000Z', ocultarInstrucoes: true });
+  await limparTudo();
+  assert.equal(load().filme.titulo, 'Filme Exemplo');
   assert.deepEqual(getEstado(), { validadoEm: null, ocultarInstrucoes: false });
 });

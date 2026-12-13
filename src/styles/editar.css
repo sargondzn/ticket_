@@ -1,0 +1,166 @@
+/* Aba de edição: formulário simples, mesmos tokens e fonte (03-spec-design.md §8, "Aba de edição"). */
+
+.tela-editar {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px var(--pad) 32px;
+}
+.editar__titulo {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 8px 0 16px;
+}
+
+.grupo {
+  display: grid;
+  gap: 12px;
+  padding: var(--pad);
+  margin-bottom: 12px;
+  background: var(--surface);
+  border-radius: var(--r-card);
+}
+.grupo h2 {
+  font-size: 18px;
+  font-weight: 800;
+}
+.grupo h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.campo {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.campo > span {
+  font-size: 13px;
+  color: var(--text-2);
+}
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 16px; /* 16 evita o zoom automático do celular */
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--divider);
+  border-radius: 8px;
+  color-scheme: dark;
+}
+.campo textarea {
+  padding: 10px 12px;
+  line-height: 1.4;
+  resize: vertical;
+}
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+.campo input[readonly] {
+  color: var(--text-2);
+}
+
+.colunas2,
+.colunas3 {
+  display: grid;
+  gap: 8px;
+}
+.colunas2 {
+  grid-template-columns: 1fr 1fr;
+}
+.colunas3 {
+  grid-template-columns: 0.8fr 1.3fr 0.8fr;
+}
+
+.campo-acao {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 8px;
+}
+
+.lista {
+  display: grid;
+  gap: 8px;
+}
+.lista__item {
+  display: grid;
+  grid-template-columns: 1fr 1fr 44px;
+  align-items: end;
+  gap: 8px;
+}
+.lista__remover {
+  height: 44px;
+  border-radius: 8px;
+  color: var(--text-2);
+  border: 1px solid var(--divider);
+}
+
+.previa {
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  color: var(--text-2);
+  background: var(--bg) center / cover;
+  border: 1px solid var(--divider);
+}
+.previa--com span {
+  display: none;
+}
+
+.botao-sec,
+.botao-pri {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.botao-sec {
+  color: var(--accent);
+  border: 1px solid var(--divider);
+}
+.botao-sec--perigo {
+  color: var(--text-2);
+}
+.botao-pri {
+  color: var(--bg);
+  background: var(--accent);
+}
+
+.nota {
+  font-size: 13px;
+  color: var(--text-2);
+}
+.nota:empty {
+  display: none;
+}
+
+.editar__erros {
+  margin: 4px 0 12px;
+  padding: 12px var(--pad);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+}
+.editar__acoes {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px 0 max(12px, env(safe-area-inset-bottom));
+  background: var(--bg);
+}
