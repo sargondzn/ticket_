@@ -15,7 +15,7 @@ Nenhum passo começa sem o anterior aprovado. Em cada portão, o agente entrega:
 - **[Você]** Responde `05-perguntas.md`. As respostas ficam anotadas no próprio arquivo.
 - **Portão:** todas as perguntas marcadas como "bloqueia passo 1" respondidas.
 
-### Passo 1: Auditoria de referência (sem código)
+### Passo 1: Auditoria de referência (sem código): feito, aguardando sua aprovação
 - O fluxo do vídeo já está anotado em `03-spec-design.md §7`.
 - **[D]** Confere as medidas aproximadas (`~`) da §4 nos prints 03–08 e no vídeo (`ffmpeg -i 02.mp4 -vf fps=10 q_%03d.png`) e ajusta o que divergir.
 - **Portão:** você confere se o fluxo anotado bate com o vídeo.

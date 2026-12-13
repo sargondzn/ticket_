@@ -19,7 +19,7 @@ Esta spec é do **agente de design**. Ela garante que a tela tenha a mesma organ
 
 ## 1. Conversão de medidas
 
-Os prints têm 1080 px de largura. A tela de referência tem 412 dp, então **1 dp ≈ 2,62 px do print**. Os valores abaixo já estão em dp/px CSS e são aproximados. O agente confirma no passo 1 e ajusta o que divergir.
+Os prints têm 1080 px de largura. A tela de referência tem 412 dp, então **1 dp ≈ 2,62 px do print**. Os valores abaixo estão em dp/px CSS. **Passo 1 concluído:** as medidas da §4 foram conferidas por perfil de pixels em `03.jpg`, `05.jpg` e `06.jpg`, e as da junta em quadros do `02.mp4` (720 px ≈ 412 dp, 1 dp ≈ 1,75 px). A tolerância é de ±2 dp. Itens marcados com ✱ foram corrigidos na conferência.
 
 ## 2. Tokens (identidade própria, proposta: confirmar em P10)
 
@@ -89,25 +89,25 @@ A fonte da referência **não** é usada. A Manrope foi escolhida por ser geomé
 
 | # | Elemento | Medidas e regras |
 |---|---|---|
-| 1 | Cabeçalho | Altura de ~56. Seta `←` em `--accent` a 20 da esquerda. Título a 63 da esquerda. Sem fundo. |
-| 2 | Subtítulo | Centralizado, ~16 abaixo do cabeçalho. |
+| 1 | Cabeçalho | Altura de ~56 (conferido). Seta `←` em `--accent` a 20 da esquerda. Título a 63 da esquerda. Sem fundo. |
+| 2 | Subtítulo | Centralizado, ~40 entre os centros do título e do subtítulo. ✱ ~21 do subtítulo ao topo do ticket. |
 | 3 | Ticket | Largura da tela − 2×`--gap-x`. Cantos superiores com `--r-card`. |
 | 3a | Hero | Altura de ~262. Imagem em `object-fit: cover` com escurecimento linear (`rgb(0 0 0 / .45)`). Sem imagem: `--surface`. |
 | 3b | Recorte superior | Semicírculo de ~63 de diâmetro, centralizado, com a cor `--bg`, "mordendo" a borda de cima. |
 | 3c | Logo | Canto superior direito, ~38×48, a ~16 do topo e da direita. Branca com 85% de opacidade. **Logo própria (P10).** |
 | 3d | Marca DEMO | Logo abaixo da logo: texto `DEMO`, 11 px, peso 800, `letter-spacing: .1em`, `--text` com 70% de opacidade. |
-| 3e | Textos do hero | Alinhados à esquerda com `--pad`. Ordem de cima para baixo: cinema, filme, selos. Os selos ficam a ~20 da base do hero, com espaço de 8 entre eles (16 depois da classificação). |
-| 3f | Bloco em gradiente | Altura de ~180. Duas colunas de 50%. Linha 1: Sessão (a data na coluna 1, o horário na coluna 2; o rótulo `Sessão` só na coluna 1). Divisor de 1 px em `rgb(255 255 255 / .25)` com margem lateral de 8. Linha 2: Sala e Assento(s). |
-| 4 | Junta / perfuração | **Antes de validar:** uma única fileira de ~16 bolinhas de ~12 de diâmetro, a cada ~23, centralizada na linha onde o gradiente encontra o canhoto. Meio-círculos de ~24 nos dois lados, que também entram na onda de brilho. Botão circular de ~25% da largura do ticket (~100), centralizado na junta, com fundo `rgb(255 255 255 / .82)` e ícone de mão + seta → (~36) em `--grad-b`. **Depois de validar:** as bolinhas viram o serrilhado em cada borda, círculos `--bg` de ~14 a cada ~24 (a de baixo do gradiente e a de cima do canhoto), com meio-círculos de ~24 nos cantos. |
-| 5 | Canhoto | Altura de ~152. Fundo `--surface`. Cantos inferiores com `--r-card`. Duas colunas. Etiqueta do tipo: borda de 2 px `--tag`, raio de 4, padding de 2×8. Recorte inferior central igual ao 3b. |
-| 6 | Cartão Detalhes | ~10 abaixo do ticket. Fundo `--surface`, raio `--r-card`, padding `--pad`. Ícone de lista à esquerda do título. Seta à direita, que gira 90° ao abrir (200 ms). As linhas rótulo/valor usam `justify-content: space-between` e espaçamento vertical de ~20. |
-| 7 | Links | Ícone e texto, a 12 da margem lateral, com ~50 entre os dois links. |
+| 3e | Textos do hero | Alinhados à esquerda a 18 da borda do ticket. Ordem de cima para baixo: cinema, filme, selos. ✱ Os selos ficam a ~25 da base do hero. O selo de classificação é quadrado, ~26×26. Os selos de texto têm ~23 de altura. ✱ Espaço de ~6 entre os selos de texto e ~17 depois da classificação. |
+| 3f | Bloco em gradiente | Altura de ~180. Duas colunas: a 2ª começa em 50–51% da largura do ticket. Linha 1: Sessão (a data na coluna 1, o horário na coluna 2; o rótulo `Sessão` só na coluna 1). Divisor de 1 px em `rgb(255 255 255 / .25)` com margem lateral de 8. Linha 2: Sala e Assento(s). |
+| 4 | Junta / perfuração | **Antes de validar:** uma única fileira de ~16 bolinhas de ~12 de diâmetro, a cada ~23, centralizada na linha onde o gradiente encontra o canhoto. Meio-círculos de ~24 nos dois lados, que também entram na onda de brilho. ✱ Bolinhas de ~13 a cada ~23,5. Meio-círculos laterais de ~28 de diâmetro. ✱ Botão circular de ~104 de diâmetro, centralizado na junta, com fundo `rgb(255 255 255 / .82)` e ícone de mão + seta → (~36) em `--grad-b`. **Depois de validar:** as bolinhas viram o serrilhado em cada borda, círculos `--bg` de ~14 a cada ~24 (a de baixo do gradiente e a de cima do canhoto), com meio-círculos de ~24 nos cantos. A distância entre a base do serrilhado de cima e o topo do de baixo é de ~63. |
+| 5 | Canhoto | Altura de ~152. Fundo `--surface`. Cantos inferiores com `--r-card`. Duas colunas. Etiqueta do tipo: borda de 2 px `--tag`, raio de 4, padding de 2×8. ✱ Um tipo longo que não cabe na coluna é **cortado com reticências** dentro da etiqueta (`MEIA ESTUD…` no vídeo), sem quebrar linha. Recorte inferior central igual ao 3b. |
+| 6 | Cartão Detalhes | ~10 abaixo do ticket. ✱ Fechado, ~66 de altura. Ícone a ~22 da borda do cartão, textos a 17. Fundo `--surface`, raio `--r-card`, padding `--pad`. Ícone de lista à esquerda do título. Seta à direita, que gira 90° ao abrir (200 ms). As linhas rótulo/valor usam `justify-content: space-between` e ✱ ~35 entre os centros de linhas consecutivas. Divisores de 1 px em `--divider`. |
+| 7 | Links | Ícone a ~13 da borda da tela, texto a ~39. ~51 entre os centros dos dois links. |
 
 **Ícones:** usar um conjunto aberto de traço fino (Lucide, em SVG inline): `arrow-left`, `list`, `chevron-right`, `copy`, `user`, `file-text`, `phone`, `circle-check`. A mão (`mao.svg`), a câmera (`camera.svg`) e a ilustração do modal são **desenhos próprios** e simples.
 
 ## 5. Modal de instruções (05/06/07)
 
-- Largura da tela − 2×36. Raio `--r-modal`. Centralizado na vertical.
+- Largura da tela − 2×38 ✱. Raio `--r-modal`. Centralizado na vertical.
 - Cabeçalho `--surface-2` com ~125 de altura e a ilustração própria centralizada (~80).
 - Corpo `--surface`, com padding lateral de 25. Título com 2 linhas no máximo.
 - A lista tem altura máxima de ~200 e rola. Esmaecimento de 24 no topo e na base (máscara com gradiente).
@@ -121,7 +121,7 @@ A fonte da referência **não** é usada. A Manrope foi escolhida por ser geomé
 
 ## 7. Animações e estados de validação (medidos em `02.mp4`)
 
-Os quadros foram extraídos a 4–20 fps, entre 0 s e 25 s. Os tempos têm precisão de ±0,1 s.
+Os quadros foram extraídos a 4–20 fps, entre 0 s e 25 s. Os tempos têm precisão de ±0,1 s. Quadros-chave salvos em `../references/quadros/` (`t_2.0s` INTEIRO, `t_21.5s` CARREGANDO_1, `t_22.6s` CONFIRMANDO, `t_23.5s`–`t_24.6s` CARREGANDO_2, `t_25.5s` VALIDADO).
 
 | Estado | O que se vê | Tempo / curva |
 |---|---|---|
@@ -131,8 +131,8 @@ Os quadros foram extraídos a 4–20 fps, entre 0 s e 25 s. Os tempos têm preci
 | CARREGANDO_1 | A mão some e, dentro do botão, aparece um arco de ~270°, traço de ~4, em `--grad-b`, girando. A onda de brilho continua. | Fade da mão em 150 ms · arco por ~1,0 s, 1 volta a cada ~0,8 s, linear |
 | CONFIRMANDO | Diálogo §6 com fade-in. Fundo escurecido com `--overlay`. Atrás, o botão volta a mostrar a mão. | 200 ms |
 | CARREGANDO_2 | O diálogo some e o arco gira de novo no botão. | Fade-out de 200 ms · arco por ~1,2 s |
-| ROMPENDO | O botão some, a onda para, as bolinhas viram o serrilhado das duas bordas e o canhoto (com tudo que está abaixo) desce ~64 abrindo o espaço. | ~400 ms, `ease-out` |
-| VALIDADO | Linha tracejada `--ok` (traço ~30, espaço ~12) de ponta a ponta no espaço aberto, interrompida no centro por `✓ Validado às HH:MM` (16, `--ok`). | Fade-in de 200 ms, junto com o fim do ROMPENDO |
+| ROMPENDO | O botão some, a onda para, as bolinhas viram o serrilhado das duas bordas e o canhoto (com tudo que está abaixo) desce ~63 abrindo o espaço. | ~400 ms, `ease-out` |
+| VALIDADO | Linha tracejada `--ok` (traço ~31, ✱ espaço ~10) de ponta a ponta no espaço aberto, interrompida no centro por `✓ Validado às HH:MM` (16, `--ok`). | Fade-in de 200 ms, junto com o fim do ROMPENDO |
 
 Respeitar `prefers-reduced-motion`: troca os movimentos por fades curtos.
 
@@ -162,6 +162,6 @@ Respeitar `prefers-reduced-motion`: troca os movimentos por fades curtos.
 **Telas**
 - [ ] Sem corte nem quebra feia em 360, 390 e 412 px de largura.
 - [ ] Nome de filme longo (60 caracteres) quebra em até 2 linhas sem empurrar os selos para fora do hero.
-- [ ] Muitos assentos (8) e vários tipos (3) quebram linha sem sobrepor nada.
+- [ ] Muitos assentos (8) quebram linha sem sobrepor nada. Vários tipos (3) ficam um abaixo do outro, e um tipo longo é cortado com reticências.
 
 **Aba de edição:** usa os mesmos tokens e a mesma fonte. Layout de formulário simples, sem elementos decorativos.
