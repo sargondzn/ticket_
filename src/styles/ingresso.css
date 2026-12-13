@@ -1,0 +1,388 @@
+/* Tela do ingresso. Medidas: 03-spec-design.md §3–4. Cores só via tokens. */
+
+.tela-ingresso {
+  max-width: 480px;
+  margin: 0 auto;
+  padding-bottom: 32px;
+}
+
+/* 1. Cabeçalho */
+.topo {
+  position: relative;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding-left: 63px;
+  margin-top: 8px;
+}
+.topo__voltar {
+  position: absolute;
+  left: 8px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+.topo__titulo {
+  font-size: clamp(17px, 5.3vw, 22px);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.topo__titulo b {
+  font-weight: 800;
+}
+
+/* 2. Subtítulo */
+.subtitulo {
+  text-align: center;
+  font-size: 16px;
+  line-height: 24px;
+  margin: 4px 0 21px;
+}
+
+/* 3. Ticket */
+.ticket {
+  margin: 0 var(--gap-x);
+  overflow: clip;
+  border-radius: var(--r-card);
+  position: relative;
+}
+
+/* Recortes circulares: topo do hero e base do canhoto */
+.hero::before,
+.canhoto::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 63px;
+  height: 63px;
+  margin-left: -31.5px;
+  border-radius: 50%;
+  background: var(--bg);
+  z-index: 1;
+}
+.hero::before {
+  top: -31.5px;
+}
+.canhoto::after {
+  bottom: -31.5px;
+}
+
+/* 3a. Hero */
+.hero {
+  position: relative;
+  height: 262px;
+  padding: 0 18px 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.45)), var(--fundo, none) center / cover, var(--surface);
+}
+
+/* 3c–3d. Logo própria e marca DEMO */
+.hero__marca {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--text);
+  opacity: 0.85;
+}
+.demo {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  opacity: 0.82; /* 0,85 × 0,82 ≈ 70% */
+}
+
+/* 3e. Textos do hero */
+.hero__cinema {
+  font-size: 14px;
+  line-height: 20px;
+}
+.hero__filme {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+  margin: 6px 0 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.selos {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.selo {
+  height: 23px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--r-badge);
+  background: var(--badge);
+  font-size: 13px;
+  font-weight: 600;
+}
+.selo--ci {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  justify-content: center;
+  margin-right: 11px; /* 6 + 11 = 17 depois da classificação */
+}
+.selo--ci[data-ci='L'] { background: var(--ci-L); }
+.selo--ci[data-ci='10'] { background: var(--ci-10); }
+.selo--ci[data-ci='12'] { background: var(--ci-12); color: var(--bg); }
+.selo--ci[data-ci='14'] { background: var(--ci-14); }
+.selo--ci[data-ci='16'] { background: var(--ci-16); }
+.selo--ci[data-ci='18'] { background: var(--ci-18); }
+
+/* Rótulo + valor (bloco em gradiente e canhoto) */
+.rotulo {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+}
+.bloco strong,
+.canhoto strong {
+  display: block;
+  font-size: 22px;
+  line-height: 30px;
+  margin-top: 6px;
+}
+
+/* 3f. Bloco em gradiente */
+.bloco {
+  min-height: 180px; /* cresce com muitos assentos, sem sobrepor a junta */
+  padding: 16px 0 24px 18px;
+  background: linear-gradient(90deg, var(--grad-a), var(--grad-b));
+}
+.bloco .rotulo {
+  opacity: 0.8;
+}
+.bloco strong {
+  font-weight: 800;
+}
+.bloco__linha,
+.canhoto {
+  display: grid;
+  grid-template-columns: calc(50% - 9px) 1fr; /* 2ª coluna em 50% do ticket, descontado o padding de 18 */
+}
+.bloco hr {
+  border: 0;
+  border-top: 1px solid rgb(255 255 255 / 0.25);
+  margin: 14px 8px 16px -10px; /* divisor a ~86 do topo do bloco */
+}
+
+/* 4. Junta (estado INTEIRO) */
+.junta {
+  position: relative;
+  height: 0;
+  z-index: 2;
+}
+.junta__pontos {
+  position: absolute;
+  left: -14px;
+  right: -14px;
+  top: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.junta__pontos i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--text);
+  animation: onda 0.9s linear infinite;
+  animation-delay: calc(var(--i) * 0.05s - 0.9s);
+}
+.junta__pontos i:first-child,
+.junta__pontos i:last-child {
+  width: 28px;
+  height: 28px;
+}
+@keyframes onda {
+  0% { background: var(--text); }
+  50% { background: var(--bg); }
+  100% { background: var(--text); }
+}
+.junta__botao {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 104px;
+  height: 104px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgb(255 255 255 / 0.82);
+  color: var(--grad-b);
+}
+
+/* 5. Canhoto */
+.canhoto {
+  position: relative;
+  min-height: 152px; /* cresce com vários tipos; a base fica livre para o recorte */
+  padding: 28px 0 44px 18px;
+  background: var(--surface);
+  border-radius: 0 0 var(--r-card) var(--r-card);
+}
+.canhoto .rotulo {
+  color: var(--text-2);
+}
+.canhoto strong {
+  font-weight: 600;
+}
+.tipos {
+  list-style: none;
+  padding: 0;
+  margin-top: 6px;
+  display: grid;
+  gap: 6px;
+  padding-right: 12px;
+  min-width: 0;
+}
+.tipos li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--tag);
+}
+.etiqueta {
+  border: 2px solid var(--tag);
+  border-radius: 4px;
+  padding: 0 8px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 6. Cartão Detalhes do Pedido */
+.cartao {
+  margin: 10px var(--gap-x) 0;
+  background: var(--surface);
+  border-radius: var(--r-card);
+}
+.cartao__cabeca {
+  width: 100%;
+  min-height: 66px;
+  padding: 0 17px 0 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  font-size: 22px;
+  font-weight: 800;
+}
+.cartao__cabeca > span:first-of-type {
+  flex: 1;
+}
+.cartao__seta {
+  display: grid;
+  color: var(--accent);
+  transition: transform 200ms ease;
+}
+.cartao__cabeca[aria-expanded='true'] .cartao__seta {
+  transform: rotate(90deg);
+}
+.cartao__corpo {
+  padding: 0 17px 24px;
+}
+.linha {
+  min-height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+}
+.linha__valor {
+  color: var(--text-2);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.codigo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--accent);
+}
+.copiar {
+  width: 44px;
+  height: 44px;
+  margin: -6px -10px -6px 0;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+}
+.ajuda {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-2);
+  margin-bottom: 8px;
+}
+.cartao__corpo hr {
+  border: 0;
+  border-top: 1px solid var(--divider);
+  margin: 12px 0;
+}
+.cartao__secao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 20px;
+  font-weight: 800;
+}
+.linha--taxa {
+  font-size: 14px;
+  color: var(--text-2);
+}
+.linha--total {
+  font-size: 20px;
+  font-weight: 800;
+}
+.politica {
+  font-size: 15px;
+  line-height: 22px;
+}
+
+/* 7. Links */
+.links {
+  margin-top: 22px;
+  display: grid;
+}
+.links button {
+  min-height: 51px;
+  padding-left: 13px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 17px;
+  color: var(--accent);
+  text-align: left;
+}
+.links svg {
+  flex: none; /* ícone 22 a 13 da borda + espaço 4 = texto a 39 */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .junta__pontos i {
+    animation: none;
+  }
+}

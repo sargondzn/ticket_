@@ -1,3 +1,5 @@
+# Ignore node_modules, distribution files, and images directory
 node_modules/
 dist/
 imagens/
+docs/

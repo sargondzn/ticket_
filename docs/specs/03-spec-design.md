@@ -103,7 +103,7 @@ A fonte da referência **não** é usada. A Manrope foi escolhida por ser geomé
 | 6 | Cartão Detalhes | ~10 abaixo do ticket. ✱ Fechado, ~66 de altura. Ícone a ~22 da borda do cartão, textos a 17. Fundo `--surface`, raio `--r-card`, padding `--pad`. Ícone de lista à esquerda do título. Seta à direita, que gira 90° ao abrir (200 ms). As linhas rótulo/valor usam `justify-content: space-between` e ✱ ~35 entre os centros de linhas consecutivas. Divisores de 1 px em `--divider`. |
 | 7 | Links | Ícone a ~13 da borda da tela, texto a ~39. ~51 entre os centros dos dois links. |
 
-**Ícones:** usar um conjunto aberto de traço fino (Lucide, em SVG inline): `arrow-left`, `list`, `chevron-right`, `copy`, `user`, `file-text`, `phone`, `circle-check`. A mão (`mao.svg`), a câmera (`camera.svg`) e a ilustração do modal são **desenhos próprios** e simples.
+**Ícones:** usar um conjunto aberto de traço fino (Lucide, em SVG inline): `arrow-left`, `list`, `chevron-right`, `copy`, `user`, `file-text`, `phone`, `circle-check`. A mão, a câmera, a ilustração do modal e a logo são **desenhos próprios** e simples, também inline em `src/ui/icones.js`.
 
 ## 5. Modal de instruções (05/06/07)
 

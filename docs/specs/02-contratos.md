@@ -131,13 +131,14 @@ Encapsula a máquina de estados (`01-spec-funcional.md §4`), os eventos de toqu
 │  ├─ manifest.webmanifest
 │  ├─ sw.js
 │  ├─ icons/ (192.png, 512.png, maskable-512.png)
-│  └─ marca/ (logo.svg, ilustracao-ingresso.svg, mao.svg, camera.svg)
+│  └─ fonts/ (manrope-latin-wght.woff2 + OFL.txt)
 ├─ src/
 │  ├─ main.js            # registra o SW e faz o roteamento por hash
 │  ├─ store.js           # §2
 │  ├─ lib/codigos.js     # §3
 │  ├─ lib/formato.js     # datas, moeda, celular, assentos
 │  ├─ lib/imagem.js      # redimensiona o upload e grava no IndexedDB
+│  ├─ ui/icones.js       # SVG inline: ícones Lucide (ISC), mão, câmera, ilustração e logo própria
 │  ├─ ui/ingresso.js     # tela do ingresso
 │  ├─ ui/instrucoes.js   # modal
 │  ├─ ui/validacao.js    # §5
