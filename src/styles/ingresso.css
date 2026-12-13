@@ -116,6 +116,7 @@
 }
 .selos {
   display: flex;
+  flex-wrap: wrap; /* várias salas especiais quebram linha para cima */
   align-items: center;
   gap: 6px;
 }

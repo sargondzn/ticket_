@@ -68,3 +68,13 @@ test('limparTudo apaga ingresso e estado; o próximo load recria o exemplo', asy
   assert.equal(load().filme.titulo, 'Filme Exemplo');
   assert.deepEqual(getEstado(), { validadoEm: null, ocultarInstrucoes: false });
 });
+
+test('ingresso salvo no formato antigo é migrado ao abrir', () => {
+  const antigo = exemplo();
+  antigo.filme.origem = 'INTERNACIONAL';
+  delete antigo.filme.salasEspeciais;
+  save(antigo);
+  const t = load();
+  assert.equal(t.filme.origem, 'LEGENDADO');
+  assert.deepEqual(t.filme.salasEspeciais, []);
+});

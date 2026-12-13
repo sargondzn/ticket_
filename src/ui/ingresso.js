@@ -30,6 +30,7 @@ function html(t) {
         <span class="selo selo--ci" data-ci="${esc(filme.classificacao)}">${esc(filme.classificacao)}</span>
         <span class="selo">${esc(filme.origem)}</span>
         <span class="selo">${esc(filme.formato)}</span>
+        ${filme.salasEspeciais.map((s) => `<span class="selo">${esc(s)}</span>`).join('')}
       </div>
     </div>
 

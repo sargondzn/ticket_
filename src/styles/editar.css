@@ -79,6 +79,24 @@
   grid-template-columns: 0.8fr 1.3fr 0.8fr;
 }
 
+.salas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  border: 0;
+  padding: 0;
+}
+.salas legend {
+  font-size: 13px;
+  color: var(--text-2);
+  margin-bottom: 2px;
+}
+.salas .marcar {
+  margin-left: 0;
+  gap: 10px;
+  color: var(--text);
+}
+
 .campo-acao {
   display: grid;
   grid-template-columns: 1fr auto;

@@ -1,6 +1,6 @@
 // Aba de edição (#/editar): 01-spec-funcional.md §3.
 // Trabalha numa cópia do ingresso; só grava em "Salvar".
-import { load, save, setEstado, putImagem, getImagemURL, removeImagem, limparTudo } from '../store.js';
+import { load, save, setEstado, putImagem, getImagemURL, removeImagem, limparTudo, ORIGENS, SALAS_ESPECIAIS } from '../store.js';
 import { gerarCodigoBusca, gerarNumeroPedido } from '../lib/codigos.js';
 import { prepararImagem } from '../lib/imagem.js';
 import { esc, moeda } from '../lib/formato.js';
@@ -87,9 +87,13 @@ const html = () => `
     ${campo('Título', texto('filme.titulo'))}
     <div class="colunas3">
       ${campo('Classificação', opcoes('filme.classificacao', CLASSIFICACOES))}
-      ${campo('Origem', opcoes('filme.origem', [{ valor: 'NACIONAL', rotulo: 'Nacional' }, { valor: 'INTERNACIONAL', rotulo: 'Internacional' }]))}
+      ${campo('Origem', opcoes('filme.origem', ORIGENS.map((o) => ({ valor: o, rotulo: o[0] + o.slice(1).toLowerCase() }))))}
       ${campo('Formato', opcoes('filme.formato', ['2D', '3D']))}
     </div>
+    <fieldset class="salas">
+      <legend>Salas especiais</legend>
+      ${SALAS_ESPECIAIS.map((s) => `<label class="marcar"><input type="checkbox" data-sala="${s}" /><span>${s}</span></label>`).join('')}
+    </fieldset>
   </section>
 
   <section class="grupo">
@@ -172,6 +176,7 @@ export function renderEditar(raiz) {
       const mascaras = { moeda, celular: mascaraCelular };
       el.value = mascaras[el.dataset.mascara]?.(v) ?? v;
     });
+    raiz.querySelectorAll('[data-sala]').forEach((el) => (el.checked = t.filme.salasEspeciais.includes(el.dataset.sala)));
     desenharListas();
     desenharPrevia();
   }
@@ -208,6 +213,11 @@ export function renderEditar(raiz) {
   });
   raiz.addEventListener('change', (e) => {
     if (e.target.tagName === 'SELECT') escrever(t, e.target.dataset.campo, e.target.value);
+    if (e.target.dataset.sala) {
+      // mantém a ordem da lista, não a ordem dos toques
+      const marcadas = [...raiz.querySelectorAll('[data-sala]:checked')].map((el) => el.dataset.sala);
+      t.filme.salasEspeciais = SALAS_ESPECIAIS.filter((s) => marcadas.includes(s));
+    }
   });
 
   const listaDe = (nome) => (nome === 'assentos' ? t.sessao.assentos : t.ingressos);

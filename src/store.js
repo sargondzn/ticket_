@@ -14,7 +14,7 @@ export function exemplo(agora = new Date()) {
     codigoBusca: gerarCodigoBusca(),
     numeroPedido: gerarNumeroPedido(),
     cinema: 'Cine Exemplo - Centro',
-    filme: { titulo: 'Filme Exemplo', classificacao: '14', origem: 'NACIONAL', formato: '2D', imagemId: null },
+    filme: { titulo: 'Filme Exemplo', classificacao: '14', origem: 'NACIONAL', formato: '2D', salasEspeciais: [], imagemId: null },
     sessao: {
       data: isoData(agora),
       horario: '19:20',
@@ -49,9 +49,19 @@ function lerJSON(chave) {
 const ticketValido = (t) =>
   t && typeof t.codigoBusca === 'string' && t.filme && t.sessao && Array.isArray(t.ingressos) && t.pedido;
 
+export const ORIGENS = ['DUBLADO', 'LEGENDADO', 'NACIONAL'];
+export const SALAS_ESPECIAIS = ['VIP', 'INFINITY VISION', 'LASER', 'XD'];
+
+// Ingressos salvos antes da troca de origem/salas especiais continuam abrindo.
+function migrar(t) {
+  if (!ORIGENS.includes(t.filme.origem)) t.filme.origem = 'LEGENDADO'; // antigo INTERNACIONAL
+  t.filme.salasEspeciais ??= [];
+  return t;
+}
+
 export function load() {
   const t = lerJSON(K_TICKET);
-  if (ticketValido(t)) return t;
+  if (ticketValido(t)) return migrar(t);
   const novo = exemplo();
   save(novo);
   return novo;
