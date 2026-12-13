@@ -26,3 +26,16 @@ export const logo = () =>
     <path d="M6 0h26a6 6 0 0 1 6 6v12a6 6 0 0 0 0 12v12a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6V30a6 6 0 0 0 0-12V6a6 6 0 0 1 6-6Z" fill="currentColor"/>
     <text x="19" y="29.5" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="15" style="fill: var(--bg)">CD</text>
   </svg>`;
+
+// Ilustração própria do modal: bilhete inclinado no gradiente da marca, com "play".
+export const ilustracaoIngresso = () =>
+  `<svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+    <defs><linearGradient id="ilu-g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" style="stop-color: var(--grad-a)"/><stop offset="1" style="stop-color: var(--grad-b)"/>
+    </linearGradient></defs>
+    <g transform="rotate(-35 48 48)">
+      <path d="M20 26h56a4 4 0 0 1 4 4v10a8 8 0 0 0 0 16v10a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V56a8 8 0 0 0 0-16V30a4 4 0 0 1 4-4Z" fill="url(#ilu-g)"/>
+      <path d="M62 30v36" stroke-dasharray="3 4" stroke-width="2" style="stroke: var(--text)" opacity=".6"/>
+      <path d="M38 39v18l14-9Z" style="fill: var(--text)"/>
+    </g>
+  </svg>`;

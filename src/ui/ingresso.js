@@ -3,6 +3,7 @@ import { getImagemURL } from '../store.js';
 import { esc, dataCurta, dataHora, moeda, celular, assentos, totalIngressos } from '../lib/formato.js';
 import * as ic from './icones.js';
 import { montarValidacao } from './validacao.js';
+import { mostrarInstrucoes } from './instrucoes.js';
 
 const linha = (rotulo, valor) =>
   `<div class="linha"><span>${esc(rotulo)}</span><span class="linha__valor">${esc(valor)}</span></div>`;
@@ -91,6 +92,7 @@ export function renderIngresso(raiz, ticket) {
     .catch(() => {});
 
   const validacao = montarValidacao(raiz.querySelector('.junta'));
+  const fecharInstrucoes = mostrarInstrucoes(); // abre por cima, a menos que "Não mostrar novamente" esteja gravado
 
   // Detalhes do Pedido: abre e fecha
   const cabeca = raiz.querySelector('.cartao__cabeca');
@@ -113,5 +115,10 @@ export function renderIngresso(raiz, ticket) {
     setTimeout(() => (botaoCopiar.innerHTML = ic.copiar(22)), 1500);
   });
 
-  return { destruir: () => validacao.destruir() };
+  return {
+    destruir() {
+      fecharInstrucoes();
+      validacao.destruir();
+    },
+  };
 }

@@ -386,3 +386,125 @@
     animation: none;
   }
 }
+
+/* Diálogos: modal de instruções e confirmação (03-spec-design.md §5–6) */
+.travado,
+.travado body {
+  overflow: hidden;
+}
+.veu {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: var(--overlay);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.veu--aberto {
+  opacity: 1;
+}
+.dialogo {
+  width: calc(100% - 76px);
+  max-width: 404px;
+  border-radius: var(--r-modal);
+  overflow: hidden;
+  background: var(--surface);
+}
+.dialogo__cabeca {
+  display: grid;
+  place-items: center;
+  padding: 20px 0 8px;
+  background: var(--surface-2);
+}
+.dialogo__cabeca--alta {
+  height: 126px;
+  padding: 0;
+}
+.dialogo__corpo {
+  padding: 16px 25px 22px;
+}
+.dialogo__titulo {
+  font-size: clamp(18px, 5.1vw, 22px); /* até 2 linhas também em 360 px */
+  font-weight: 800;
+  line-height: 1.23;
+  margin-bottom: 17px;
+}
+.instrucoes {
+  max-height: 210px;
+  overflow-y: auto;
+  padding-left: 16px;
+  font-size: 17px;
+  line-height: 20px;
+  color: var(--text-2);
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  /* máscara de esmaecimento (só alfa; "black" = opaco) */
+  --fade-t: black;
+  --fade-b: black;
+  mask-image: linear-gradient(var(--fade-t), black 24px, black calc(100% - 24px), var(--fade-b));
+}
+.instrucoes.fade-topo {
+  --fade-t: transparent;
+}
+.instrucoes.fade-base {
+  --fade-b: transparent;
+}
+.instrucoes li + li {
+  margin-top: 8px;
+}
+.instrucoes__rodape {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.marcar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-left: 7px;
+  min-height: 44px;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--accent);
+  cursor: pointer;
+}
+.marcar span {
+  max-width: 9em;
+}
+.marcar input {
+  appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 2px solid var(--accent);
+  border-radius: 2px;
+  display: grid;
+  place-items: center;
+}
+.marcar input:checked {
+  background: var(--accent);
+}
+.marcar input:checked::after {
+  content: '';
+  width: 5px;
+  height: 10px;
+  margin-top: -2px;
+  border: solid var(--bg);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.botao-texto {
+  min-height: 44px;
+  padding: 0 2px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.botao-texto:focus:not(:focus-visible) {
+  outline: none;
+}

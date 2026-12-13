@@ -81,8 +81,8 @@ A fonte da referência **não** é usada. A Manrope foi escolhida por ser geomé
 | `Valor Total` | rótulo e valor | 20 | 800 | `--text` |
 | `Total taxa` | | 14 | 400 | `--text-2` |
 | Link do rodapé | | 17 | 400 | `--accent` |
-| Título do modal | | 22 | 800 | `--text` |
-| Item do modal | | 15 | 400 | `--text-2` |
+| Título do modal | | 22 (✱ até 18 em telas estreitas, para caber em 2 linhas) | 800 | `--text` |
+| Item do modal | | 17 ✱ (linha 20) | 400 | `--text-2` |
 | Botões do modal e diálogo | `Entendi`, `Prosseguir` | 16 | 600 | `--accent` |
 
 ## 4. Inventário e medidas (tela do ingresso)
@@ -110,7 +110,7 @@ A fonte da referência **não** é usada. A Manrope foi escolhida por ser geomé
 - Largura da tela − 2×38 ✱. Raio `--r-modal`. Centralizado na vertical.
 - Cabeçalho `--surface-2` com ~125 de altura e a ilustração própria centralizada (~80).
 - Corpo `--surface`, com padding lateral de 25. Título com 2 linhas no máximo.
-- A lista tem altura máxima de ~200 e rola. Esmaecimento de 24 no topo e na base (máscara com gradiente).
+- A lista tem altura máxima de ~210 ✱ e rola. Esmaecimento de 24 no topo e na base (máscara com gradiente).
 - Rodapé numa linha: checkbox de 20 com borda `--accent`, texto em 2 linhas à esquerda, `Entendi` à direita.
 
 ## 6. Diálogo de confirmação (01.png)
