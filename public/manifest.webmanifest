@@ -1,0 +1,19 @@
+{
+  "name": "Cine Demo",
+  "short_name": "Cine Demo",
+  "start_url": "./#/ingresso",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141214",
+  "theme_color": "#141214",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icons/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Editar ingresso", "url": "./#/editar", "icons": [{ "src": "icons/192.png", "sizes": "192x192" }] }
+  ]
+}

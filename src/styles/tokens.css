@@ -1,0 +1,33 @@
+/* Tokens de design: identidade própria (03-spec-design.md §2). Única fonte de cores do app. */
+:root {
+  --bg: #141214;
+  --surface: #2a2530;
+  --surface-2: #352f3c;
+  --overlay: rgb(0 0 0 / 0.6);
+  --divider: #4a4352;
+
+  --text: #f5f2f7;
+  --text-2: #b9b1c2;
+
+  --grad-a: #f0573a;
+  --grad-b: #c2246e;
+  --accent: #f7b267;
+  --tag: #7fe0d0;
+  --ok: #3ddc84;
+  --badge: #4b3f57;
+
+  --ci-L: #0c9447;
+  --ci-10: #0f7dc2;
+  --ci-12: #f8c411;
+  --ci-14: #e67824;
+  --ci-16: #db2827;
+  --ci-18: #1d1815;
+
+  --r-card: 16px;
+  --r-badge: 4px;
+  --r-modal: 16px;
+  --gap-x: 8px;
+  --pad: 17px;
+
+  --font: 'Manrope', system-ui, sans-serif;
+}
