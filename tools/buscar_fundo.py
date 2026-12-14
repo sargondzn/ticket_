@@ -11,7 +11,8 @@ O que se aprende aqui, camada por camada:
   2. HTML        — ler a página e extrair dados estruturados: JSON-LD e meta tags (html.parser).
   3. API         — muitos sites modernos (como este, feito em Next.js) não trazem tudo no HTML:
                    o navegador busca os dados depois, numa API. Abrindo os arquivos JS da página
-                   achamos o endpoint usado e o nome do tipo de imagem ("PosterHorizontal").
+                   achamos os endpoints usados e o nome do tipo de imagem ("PosterHorizontal").
+                   Primeiro o slug da URL vira o id do filme; depois o filme é buscado pelo id.
   4. Plano C     — sem a API, a meta tag og:image dá ao menos o cartaz (vertical).
 """
 import argparse
@@ -31,6 +32,10 @@ PASTA_PADRAO = Path(__file__).resolve().parent.parent / "imagens"  # fica no .gi
 
 class Parada(Exception):
     """Erro esperado: o script explica e para (código de saída 1)."""
+
+
+class NaoEncontrado(Parada):
+    """HTTP 404: o endereço não existe. Na API, quer dizer "não há filme com esse slug/id"."""
 
 
 # --- 1. robots.txt ---------------------------------------------------------
@@ -100,6 +105,8 @@ def baixar(url: str) -> bytes:
     except urllib.error.HTTPError as e:
         if e.code in (403, 429):
             raise Parada(f"O site recusou o acesso (HTTP {e.code}). Respeitamos o bloqueio: tente mais tarde.")
+        if e.code == 404:
+            raise NaoEncontrado(f"HTTP 404 (não existe): {url}.")
         raise Parada(f"HTTP {e.code} ao acessar {url}.")
     except urllib.error.URLError as e:
         raise Parada(f"Sem conexão com {url}: {e.reason}.")
@@ -144,14 +151,30 @@ class LeitorDePagina(HTMLParser):
 
 # --- 3. API de conteúdo -----------------------------------------------------
 
-def fundo_pela_api(slug: str):
-    url = f"{API}/v0/events/search/{urllib.parse.quote(slug)}?limit=5"
-    resultados = json.loads(baixar(url))
-    for evento in resultados:
-        if evento.get("urlKey") == slug:  # a busca devolve parecidos; queremos exatamente este filme
-            for imagem in evento.get("images", []):
-                if imagem.get("type") == "PosterHorizontal":
-                    return imagem["url"]
+# Não usamos a busca por texto (/v0/events/search/<slug>): ela devolve filmes parecidos antes do
+# filme exato. Com "duna-parte-3", o filme só aparecia na posição 39, e o script caía no cartaz.
+
+def ler_json(url: str):
+    """GET na API. Devolve None se o filme não existe (404, ou 204 = resposta vazia)."""
+    try:
+        corpo = baixar(url)
+    except NaoEncontrado:
+        return None
+    return json.loads(corpo) if corpo.strip() else None
+
+
+def id_do_filme(slug: str):
+    # O mesmo pedido que a página do filme faz no navegador: slug ("urlKey") -> dados do filme.
+    # "home" é o parceiro (partnership) que o site usa para ele mesmo.
+    filme = ler_json(f"{API}/v0/events/url-key/{urllib.parse.quote(slug)}/partnership/home")
+    return filme.get("id") if filme else None
+
+
+def fundo_pelo_id(id_filme: str):
+    filme = ler_json(f"{API}/v0/events/{urllib.parse.quote(id_filme)}")
+    for imagem in (filme or {}).get("images", []):
+        if imagem.get("type") == "PosterHorizontal":
+            return imagem["url"]
     return None
 
 
@@ -180,7 +203,10 @@ def main() -> int:
         leitor.feed(baixar(pagina_url).decode("utf-8", errors="replace"))
         print(f"Filme: {leitor.titulo_do_filme() or slug}")
 
-        imagem_url = fundo_pela_api(slug)
+        id_filme = id_do_filme(slug)
+        imagem_url = fundo_pelo_id(id_filme) if id_filme else None
+        if id_filme:
+            print(f"Id do filme: {id_filme}")
         if imagem_url:
             print("Fonte: API de conteúdo (PosterHorizontal = banner de fundo).")
         elif not leitor.titulo_do_filme():
