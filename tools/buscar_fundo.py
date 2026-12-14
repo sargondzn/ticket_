@@ -201,6 +201,8 @@ def main() -> int:
 
     print(f"Salvo em: {destino}")
     print(f"Origem:   {imagem_url}")
+    print("\nPara baixar direto no celular: abra o link de Origem no navegador dele,")
+    print('segure o dedo na imagem e escolha "Baixar imagem".')
     return 0
 
 
