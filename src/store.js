@@ -1,5 +1,5 @@
 // Única porta de leitura e escrita dos dados (02-contratos.md §2).
-import { gerarCodigoBusca, gerarNumeroPedido } from './lib/codigos.js';
+import { gerarCodigoBusca, gerarNumeroPedido, RE_NUMERO_PEDIDO } from './lib/codigos.js';
 
 const K_TICKET = 'demo.ticket.v1';
 const K_ESTADO = 'demo.estado.v1';
@@ -56,6 +56,7 @@ export const SALAS_ESPECIAIS = ['VIP', 'INFINITY VISION', 'LASER', 'XD'];
 function migrar(t) {
   if (!ORIGENS.includes(t.filme.origem)) t.filme.origem = 'LEGENDADO'; // antigo INTERNACIONAL
   t.filme.salasEspeciais ??= [];
+  if (!RE_NUMERO_PEDIDO.test(t.numeroPedido ?? '')) t.numeroPedido = gerarNumeroPedido(); // antigo PD + 14 dígitos
   return t;
 }
 

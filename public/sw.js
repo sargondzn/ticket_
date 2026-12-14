@@ -1,6 +1,6 @@
 // Service worker: guarda os arquivos do app para abrir offline.
 // Navegação: rede primeiro, cache como reserva. Demais arquivos: cache primeiro.
-const CACHE = 'cine-demo-v1';
+const CACHE = 'cine-demo-v2';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './manifest.webmanifest'])));

@@ -3,9 +3,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import {
-  ALFABETO,
+  DIGITOS,
+  LETRAS,
   RE_CODIGO_BUSCA,
   RE_NUMERO_PEDIDO,
+  MINUSCULAS_E_DIGITOS,
+  limparNumeroPedido,
   gerarCodigoBusca,
   gerarNumeroPedido,
 } from '../src/lib/codigos.js';
@@ -13,12 +16,12 @@ import {
 const N = 2000;
 
 test('as regex aceitam os exemplos da spec e recusam formatos errados', () => {
-  assert.match('DEMO-K7QX2M', RE_CODIGO_BUSCA);
-  assert.match('PD20261213048217', RE_NUMERO_PEDIDO);
-  for (const ruim of ['DEMO-K7QX2', 'DEMO-K7QX2MM', 'demo-K7QX2M', 'DEMO-K7QX0M', 'DEMO-K7QXIM', 'DEMO-K7QXLM', 'DEMO-K7QXOM', '001DA1926A']) {
+  assert.match('001DA192A', RE_CODIGO_BUSCA);
+  assert.match('6aef8928c474b560', RE_NUMERO_PEDIDO);
+  for (const ruim of ['001DA1926A', '001DA192', '001DA192AB', '001da192A', '01DA1926A', '0012A192A', '001DA19AA', '001DA1921', 'DEMO-K7QX2M']) {
     assert.doesNotMatch(ruim, RE_CODIGO_BUSCA, ruim);
   }
-  for (const ruim of ['PD2026121304821', 'PD202612130482170', 'pd20261213048217', '6aef8928c474b5609bc7dd87']) {
+  for (const ruim of ['6aef8928c474b56', '6aef8928c474b5601', '6AEF8928C474B560', '6aef8928-474b560', 'PD20261213048217', '6aef8928c474b5609bc7dd87']) {
     assert.doesNotMatch(ruim, RE_NUMERO_PEDIDO, ruim);
   }
 });
@@ -29,9 +32,9 @@ test('JS: códigos gerados seguem o formato e usam o alfabeto inteiro', () => {
     const c = gerarCodigoBusca();
     assert.match(c, RE_CODIGO_BUSCA);
     assert.match(gerarNumeroPedido(), RE_NUMERO_PEDIDO);
-    for (const ch of c.slice(5)) vistos.add(ch);
+    for (const ch of c) vistos.add(ch);
   }
-  assert.equal(vistos.size, ALFABETO.length);
+  assert.equal(vistos.size, DIGITOS.length + LETRAS.length);
 });
 
 test('JS: códigos não se repetem em sequência', () => {
@@ -49,4 +52,16 @@ test('Python: a CLI imprime pares válidos no formato codigo<TAB>pedido', () => 
     assert.match(codigo, RE_CODIGO_BUSCA);
     assert.match(pedido, RE_NUMERO_PEDIDO);
   }
+});
+
+test('JS: n° do pedido usa todas as minúsculas e dígitos', () => {
+  const vistos = new Set();
+  for (let i = 0; i < N; i++) for (const ch of gerarNumeroPedido()) vistos.add(ch);
+  assert.equal(vistos.size, MINUSCULAS_E_DIGITOS.length);
+});
+
+test('digitação do n° do pedido vira minúsculas, só [a-z0-9], até 16', () => {
+  assert.equal(limparNumeroPedido('6AEF-8928 c474b5609bc7'), '6aef8928c474b560');
+  assert.equal(limparNumeroPedido('abc'), 'abc');
+  assert.equal(limparNumeroPedido('ção!'), 'o');
 });

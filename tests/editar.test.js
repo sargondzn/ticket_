@@ -38,3 +38,9 @@ test('valor digitado vira centavos', () => {
   assert.equal(centavosDe('R$ 5,8'), 58);
   assert.equal(centavosDe(''), 0);
 });
+
+test('n° do pedido fora do formato gera mensagem', () => {
+  const t = exemplo();
+  t.numeroPedido = 'abc';
+  assert.deepEqual(erros(t), ['O n° do pedido precisa ter 16 caracteres (letras minúsculas e números).']);
+});

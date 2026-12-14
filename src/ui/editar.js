@@ -1,7 +1,7 @@
 // Aba de edição (#/editar): 01-spec-funcional.md §3.
 // Trabalha numa cópia do ingresso; só grava em "Salvar".
 import { load, save, setEstado, putImagem, getImagemURL, removeImagem, limparTudo, ORIGENS, SALAS_ESPECIAIS } from '../store.js';
-import { gerarCodigoBusca, gerarNumeroPedido } from '../lib/codigos.js';
+import { gerarCodigoBusca, gerarNumeroPedido, limparNumeroPedido, RE_NUMERO_PEDIDO } from '../lib/codigos.js';
 import { prepararImagem } from '../lib/imagem.js';
 import { esc, moeda } from '../lib/formato.js';
 import { abrirDialogo } from './dialogo.js';
@@ -16,6 +16,8 @@ const vazio = (v) => !String(v ?? '').trim();
 export function erros(t) {
   const lista = [];
   const exigir = (valor, nome) => vazio(valor) && lista.push(`Preencha: ${nome}.`);
+  if (!RE_NUMERO_PEDIDO.test(t.numeroPedido ?? ''))
+    lista.push('O n° do pedido precisa ter 16 caracteres (letras minúsculas e números).');
   exigir(t.filme.titulo, 'título do filme');
   exigir(t.cinema, 'nome do cinema');
   exigir(t.sessao.data, 'data da sessão');
@@ -79,7 +81,7 @@ const html = () => `
   <section class="grupo">
     <h2>Códigos</h2>
     <div class="campo-acao">${campo('Código de busca', texto('codigoBusca', 'readonly'))}<button type="button" class="botao-sec" data-gerar="codigoBusca">Gerar novo</button></div>
-    <div class="campo-acao">${campo('N° do pedido', texto('numeroPedido', 'readonly'))}<button type="button" class="botao-sec" data-gerar="numeroPedido">Gerar novo</button></div>
+    <div class="campo-acao">${campo('N° do pedido', texto('numeroPedido', 'data-mascara="pedido" maxlength="16" autocapitalize="off" autocomplete="off" spellcheck="false"'))}<button type="button" class="botao-sec" data-gerar="numeroPedido">Gerar novo</button></div>
   </section>
 
   <section class="grupo">
@@ -200,6 +202,7 @@ export function renderEditar(raiz) {
     if (el.dataset.campo) {
       let valor = el.value;
       if (el.dataset.mascara === 'celular') valor = el.value = mascaraCelular(el.value);
+      if (el.dataset.mascara === 'pedido') valor = el.value = limparNumeroPedido(el.value);
       if (el.dataset.mascara === 'moeda') {
         valor = centavosDe(el.value);
         el.value = moeda(valor);

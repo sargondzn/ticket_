@@ -664,3 +664,10 @@
   justify-content: flex-end;
   gap: 24px;
 }
+
+/* Logo própria (public/logo.png) */
+.logo {
+  display: block;
+  height: 48px;
+  width: auto;
+}

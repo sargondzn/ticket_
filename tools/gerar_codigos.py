@@ -8,15 +8,23 @@ Saída: uma linha por par, "codigo<TAB>pedido".
 import argparse
 import secrets
 
-ALFABETO = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"  # sem 0/O/1/I/L
+DIGITOS = "0123456789"
+LETRAS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+MINUSCULAS_E_DIGITOS = "abcdefghijklmnopqrstuvwxyz0123456789"
+
+
+def _sortear(alfabeto: str, n: int) -> str:
+    return "".join(secrets.choice(alfabeto) for _ in range(n))
 
 
 def gerar_codigo_busca() -> str:
-    return "DEMO-" + "".join(secrets.choice(ALFABETO) for _ in range(6))
+    """Formato NNNLLNNNL (N = dígito, L = letra maiúscula)."""
+    return _sortear(DIGITOS, 3) + _sortear(LETRAS, 2) + _sortear(DIGITOS, 3) + _sortear(LETRAS, 1)
 
 
 def gerar_numero_pedido() -> str:
-    return "PD" + "".join(secrets.choice("0123456789") for _ in range(14))
+    """16 caracteres entre letras minúsculas e dígitos."""
+    return _sortear(MINUSCULAS_E_DIGITOS, 16)
 
 
 def main() -> None:

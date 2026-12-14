@@ -1,20 +1,20 @@
 /* Tokens de design: identidade própria (03-spec-design.md §2). Única fonte de cores do app. */
 :root {
-  --bg: #141214;
-  --surface: #2a2530;
-  --surface-2: #352f3c;
+  --bg: #0a1119;
+  --surface: #2c323c;
+  --surface-2: #38404c;
   --overlay: rgb(0 0 0 / 0.6);
-  --divider: #4a4352;
+  --divider: #4a5363;
 
-  --text: #f5f2f7;
-  --text-2: #b9b1c2;
+  --text: #f2f5fa;
+  --text-2: #aab4c3;
 
-  --grad-a: #f0573a;
-  --grad-b: #c2246e;
-  --accent: #f7b267;
-  --tag: #7fe0d0;
-  --ok: #3ddc84;
-  --badge: #4b3f57;
+  --grad-a: #3b5ce6;
+  --grad-b: #6b0fc7;
+  --accent: #7f93ff;
+  --tag: #f7c824;
+  --ok: #2ed14f;
+  --badge: #2f5fe4;
 
   --ci-L: #0c9447;
   --ci-10: #0f7dc2;

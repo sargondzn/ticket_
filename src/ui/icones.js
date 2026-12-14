@@ -20,12 +20,8 @@ export const telefone = (t) =>
 export const mao = (t) =>
   svg('<path d="M9 11V5a1.5 1.5 0 0 1 3 0v5.5M12 10a1.5 1.5 0 0 1 3 0v1.5M15 11a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1c-2 0-3.2-.7-4.3-1.8l-3-3a1.5 1.5 0 0 1 2.1-2.1L9 16"/><path d="M15 4h6M19 2l2 2-2 2"/>', t);
 
-// Logo provisória própria (P10): bilhete vertical com monograma "CD".
-export const logo = () =>
-  `<svg width="38" height="48" viewBox="0 0 38 48" aria-label="Cine Demo" role="img">
-    <path d="M6 0h26a6 6 0 0 1 6 6v12a6 6 0 0 0 0 12v12a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6V30a6 6 0 0 0 0-12V6a6 6 0 0 1 6-6Z" fill="currentColor"/>
-    <text x="19" y="29.5" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="15" style="fill: var(--bg)">CD</text>
-  </svg>`;
+// Logo própria: arquivo em public/logo.png (caminho relativo, funciona com o base do Vite).
+export const logo = () => `<img class="logo" src="logo.png" height="48" alt="Logo" />`;
 
 // Ilustração própria do modal: bilhete inclinado no gradiente da marca, com "play".
 export const ilustracaoIngresso = () =>

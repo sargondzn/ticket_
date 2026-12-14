@@ -23,7 +23,7 @@ function html(t) {
 
   <article class="ticket">
     <div class="hero">
-      <div class="hero__marca">${ic.logo()}<span class="demo">DEMO</span></div>
+      <div class="hero__marca">${ic.logo()}<span class="demo"></span></div>
       <p class="hero__cinema">${esc(t.cinema)}</p>
       <h2 class="hero__filme">${esc(filme.titulo)}</h2>
       <div class="selos">
