@@ -18,7 +18,7 @@ export function montarValidacao(raiz, { validadoEm, aoConfirmar }) {
     <div class="junta__serra junta__serra--baixo" aria-hidden="true">${repetir(N_SERRA, () => '<i></i>')}</div>
     <p class="junta__validado" role="status"></p>
     <div class="junta__faixa" aria-hidden="true"></div>
-    <div class="junta__botao" aria-label="Deslize para a direita para validar">
+    <div class="junta__botao" role="img" aria-label="Deslize para a direita para validar">
       <span class="junta__mao">${mao(36)}</span>${arco()}
     </div>`;
 

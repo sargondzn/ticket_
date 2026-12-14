@@ -25,7 +25,8 @@
   color: var(--accent);
 }
 .topo__titulo {
-  font-size: clamp(17px, 5.3vw, 22px);
+  /* 22 em 412 px; encolhe para o título (~15,4 em) caber entre a seta (63) e a margem direita (12) */
+  font-size: min(22px, calc((100vw - 75px) / 15.4));
   font-weight: 400;
   white-space: nowrap;
 }

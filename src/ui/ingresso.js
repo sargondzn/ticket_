@@ -88,8 +88,12 @@ export function renderIngresso(raiz, ticket) {
   raiz.innerHTML = html(ticket);
   raiz.className = 'tela-ingresso';
 
+  let urlFundo = null;
   getImagemURL(ticket.filme.imagemId)
-    .then((url) => url && raiz.querySelector('.hero').style.setProperty('--fundo', `url("${url}")`))
+    .then((url) => {
+      urlFundo = url;
+      if (url) raiz.querySelector('.hero')?.style.setProperty('--fundo', `url("${url}")`);
+    })
     .catch(() => {});
 
   const validacao = montarValidacao(raiz.querySelector('.junta'), {
@@ -123,6 +127,7 @@ export function renderIngresso(raiz, ticket) {
     destruir() {
       fecharInstrucoes();
       validacao.destruir();
+      if (urlFundo) URL.revokeObjectURL(urlFundo); // libera a imagem da memória ao sair da tela
     },
   };
 }
